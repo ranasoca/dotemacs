@@ -1,0 +1,4 @@
+(:name nord 
+       :description "Emacs highlighting using Arctic Ice Studio & Sven Greb’s Nord color scheme"
+       :type github
+       :pkgname "nordtheme/emacs"))
