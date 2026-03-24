@@ -157,6 +157,8 @@
  (global-hl-line-mode +1)
  (setq display-line-numbers-type 'relative)  ; relative numbering
 
+ (column-number-mode 1)
+
  (tool-bar-mode -1)
  (delete-selection-mode t)
  (fset 'yes-or-no-p 'y-or-n-p)
