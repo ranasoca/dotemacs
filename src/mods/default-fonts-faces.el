@@ -1,7 +1,8 @@
-;;; MOD-font-fira-code.el --- For Fira Code.
+;;; -*- lexical-binding: t; -*-
+;;; MOD-default-fonts-faces.el --- for coding, writing and more.
 
 ;;; Commentary:
-;; Sets default font to fira code.
+;; Sets default font faces.
 
 ;;; License:
 ;; THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
@@ -16,17 +17,32 @@
 (MOD:require-packages 'diminish
                       'fira-code-mode)
 
+
+(defface MOD-pixel-face
+  '((t :family "Departure Mono" :height 130))
+  "Default pixel font.")
+
+(defface MOD-retina-face
+  '((t :family "Fira Code Retina" :height 140))
+  "Default retina font.")
+
+(defface MOD-serif-face
+  '((t :family "EB Garamond" :height 160))
+  "Default serif font.")
+
+
 (MOD:eval-after-init
- (set-face-attribute 'default nil :font "Fira Code Retina" :height 140)
+ (set-face-attribute 'default nil :inherit 'MOD-retina-face)
 
  (require 'fira-code-mode)
  (setq fira-code-mode-disabled-ligatures '("[]" "x"))  ; ligatures that we don't want
+ (global-auto-composition-mode -1)
 
  (global-fira-code-mode +1)
 
  (require 'diminish)
  (diminish 'fira-code-mode))
 
-(provide 'MOD-font-fira-code)
+(provide 'MOD-default-fonts-faces)
 
-;;; MOD-font-fira-code.el ends here
+;;; MOD-default-fonts-faces.el ends here

@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; MOD-editor-surcharges.el --- Enhanced core editing experience.
 ;;; Commentary:
 ;; Refinements of the core editing experience.

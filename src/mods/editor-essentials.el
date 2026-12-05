@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; MOD-editor-essentials.el --- Enhanced core editing experience.
 
 ;;; Commentary:
@@ -30,7 +31,7 @@
                       'multiple-cursors
                       'neotree
                       'orderless
-		      'project
+                      'project
                       'projectile
                       'rainbow-delimiters
                       'smartparens
@@ -157,6 +158,9 @@
  (global-hl-line-mode +1)
  (setq display-line-numbers-type 'relative)  ; relative numbering
 
+
+ (setq-default fill-column 120)
+ (setq visual-fill-column-width 120)
  (column-number-mode 1)
 
  (tool-bar-mode -1)

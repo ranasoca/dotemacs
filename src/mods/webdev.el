@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; MOD-webdev.el --- Enhanced web devlopment experience.
 
 ;;; Commentary:

@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; MOD-fundev.el --- Enhanced funtional development experience.
 ;;; Commentary:
 ;; Refinements of the functional development experience.
@@ -14,10 +15,7 @@
 (MOD:require-packages 'cider
                       'align-cljlet
                       'fill-column-indicator
-                      'flycheck-clojure
-                      'elixir
-                      'alchemist
-                      'haskell-mode)
+                      'flycheck-clojure)
 
 (defcustom clojure-column-line nil
   "When non nil, puts a line at some character on clojure mode"
@@ -75,14 +73,7 @@
  (clojure:save-before-running cider-load-current-buffer)
  (clojure:load-before-running cider-test-run-tests)
  (clojure:load-before-running cider-test-rerun-tests)
- (clojure:load-before-running cider-test-run-test)
-
- ;; elixir
- (setq elixir-iex-command "/usr/homebrew/bin/iex")
- (setq elixir-compiler-command "/usr/homebrew/bin/elixirc")
-
- (add-hook 'elixir-mode-hook 'alchemist-mode)
- (add-hook 'elixir-mode-hook 'smartparens-strict-mode))
+ (clojure:load-before-running cider-test-run-test))
 
 (provide 'MOD-fundev)
 ;;; MOD-fundev.el ends here
