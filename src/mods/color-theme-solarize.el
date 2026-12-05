@@ -1,4 +1,5 @@
-;;; MOD-colour-theme-solarize.el --- Colour theme solarized.
+;;; -*- lexical-binding: t; -*-
+;;; MOD-color-theme-solarize.el --- Color theme solarized.
 
 ;;; Commentary:
 ;; Both dark and light Emacs color theme.
@@ -30,6 +31,6 @@
  (add-hook 'ns-system-appearance-change-functions
            #'solarized-update-background-mode))
 
-(provide 'MOD-colour-theme-solarize)
+(provide 'MOD-color-theme-solarize)
 
-;;; MOD-colour-theme-solarize.el ends here
+;;; MOD-color-theme-solarize.el ends here

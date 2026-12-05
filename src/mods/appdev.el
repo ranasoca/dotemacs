@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; MOD-appdev.el --- Enhanced application development experience.
 ;;; Commentary:
 ;; Refinements of the application development experience.
@@ -11,8 +12,7 @@
 ;; CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ;;; Code:
-(MOD:require-packages 'markdown-mode
-                      'python-mode
+(MOD:require-packages 'python-mode
                       'python-black
                       'anaconda-mode
                       'company-anaconda
@@ -32,19 +32,6 @@
 
 (MOD:eval-after-init
  (require 'eglot)
-
- (require 'markdown-mode)
- (autoload 'markdown-mode "markdown-mode"
-   "Major mode for editing Markdown files" t)
- (add-to-list 'auto-mode-alist
-              '("\\.\\(?:md\\|markdown\\|mkd\\|mdown\\|mkdn\\|mdwn\\)\\'" . markdown-mode))
-
- (autoload 'gfm-mode "markdown-mode"
-   "Major mode for editing GitHub Flavored Markdown files" t)
- (add-to-list 'auto-mode-alist '("README\\.md\\'" . gfm-mode))
-
- (with-eval-after-load 'markdown-mode
-   (define-key markdown-mode-map (kbd "C-c C-e") #'markdown-do))
 
  (require 'python-mode)
  ;; IPython REPL

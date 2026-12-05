@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;; MOD-editor-whitespacing.el --- Enhanced whitespacing experience for editor
 ;;; Commentary:
 ;; Refinements of the whitespacing for editing experience.

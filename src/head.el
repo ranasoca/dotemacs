@@ -1,4 +1,6 @@
+;;; -*- lexical-binding: t; -*-
 ;;; head.el --- Initialization.
+
 
 ;;; Commentary:
 ;; Initialization of the editor config.
@@ -33,6 +35,7 @@
 ; disable audible beep and modify visual bell
 (setq visible-bell t)
 (setq ring-bell-function 'ignore)
+(setq native-comp-async-report-warnings-errors 'silent)
 
 (defvar MOD:cache-dir (expand-file-name "caches" user-emacs-directory))
 (unless (file-exists-p MOD:cache-dir)
@@ -47,6 +50,8 @@
        "https://raw.githubusercontent.com/dimitri/el-get/master/el-get-install.el")
     (goto-char (point-max))
     (eval-print-last-sexp)))
+
+(setq el-get-sources '((:name map :type builtin)))
 
 (add-to-list 'el-get-recipe-path "PWD/var")
 

@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; MOD-sysdev.el --- Enhanced system development experience.
 ;;; Commentary:
 ;; Refinements of the system development experience.
@@ -12,84 +13,33 @@
 
 ;;; Code:
 
-(MOD:require-packages 'cargo
-                      'flycheck-rust
-                      'go-mode
-                      'go-test
-                      'rust-mode
-                      'rustic)
+(MOD:require-packages 'auctex)
 
-(defun MOD:--go-mode-defaults ()
-  "Default mode hook for Go prog mode."
-  ;; stop whitespace being highlighted
-  (whitespace-toggle-options '(tabs))
-  ;; CamelCase aware editing operations
-  (subword-mode +1)
-  (local-set-key (kbd "M-s-a") 'go-test-current-project)
-  (local-set-key (kbd "M-s-f") 'go-test-current-file)
-  (local-set-key (kbd "M-s-t") 'go-test-current-test)
-  (local-set-key (kbd "M-s-r") 'go-run)
-  (local-set-key (kbd "M-s-d") 'godoc-at-point))
+(defun MOD:--tex-mod-defaults ()
+  "Enable defaults in TeX mode buffers."
+  (auto-fill-mode 1)
+  (visual-fill-column-mode 1)
+  (visual-line-mode 1)
+  (flyspell-mode 1)
+  (reftex-mode 1)
+  (variable-pitch-mode 1)
 
-(defun MOD:--project-find-go-module (dir)
-  (when-let ((root (locate-dominating-file dir "go.mod")))
-    (cons 'go-module root)))
-
-;; Optional: install eglot-format-buffer as a save hook.
-;; The depth of -10 places this before eglot's willSave notification,
-;; so that that notification reports the actual contents that will be saved.
-(defun MOD:--eglot-format-buffer-before-save ()
-  (add-hook 'before-save-hook #'eglot-format-buffer -10 t))
-
-(defun MOD:--eglot-organize-imports-before-save ()
-  (add-hook 'before-save-hook
-            (lambda ()
-              (call-interactively 'eglot-code-action-organize-imports))
-            nil t))
-
-(defun MOD:--rust-mode-defaults ()
-  "Defaults for Rust mode."
-  (local-set-key (kbd "TAB") 'company-indent-or-complete-common)
-  (local-set-key (kbd "C-c <tab>") #'rust-format-buffer))
-
-(defun MOD:--rustic-mode-defaults ()
-  "Enable auto-saving in rustic-mode buffers."
-  ;; format on save
-  (setq rust-format-on-save t)
-  (when buffer-file-name
-    (setq-local compilation-ask-about-save nil))
-  ;; CamelCase aware editing operations
-  (subword-mode +1))
+  (face-remap-add-relative 'variable-pitch :family "Georgia" :height 145)
+  (face-remap-add-relative 'font-latex-sedate-face :inherit 'fixed-pitch)
+  (face-remap-add-relative 'font-latex-math-face :inherit 'fixed-pitch)
+  (face-remap-add-relative 'font-lock-comment-face :inherit 'fixed-pitch))
 
 (MOD:eval-after-init
+ (require 'eglot)
  (require 'project)
 
- (cl-defmethod project-root ((project (head go-module)))
-   (cdr project))
+ (with-eval-after-load 'latex
+  (setq TeX-auto-save t)
+  (setq TeX-parse-self t)
+  (setq-default TeX-master nil)
+  (setq TeX-view-program-selection '((output-pdf "Preview.app"))))
 
- (add-hook 'project-find-functions #'MOD:--project-find-go-module)
-
- (require 'go-mode)
- (require 'eglot)
-
- (add-hook 'go-mode-hook 'eglot-ensure)
- (add-hook 'go-mode-hook 'MOD:--go-mode-defaults)
- (add-hook 'go-mode-hook #'MOD:--eglot-format-buffer-before-save)
- (add-hook 'go-mode-hook #'MOD:--eglot-organize-imports-before-save)
-
- (setq rust-mode-treesitter-derive t)
-
- (add-hook 'rust-mode-hook 'cargo-minor-mode)
- (add-hook 'rust-mode-hook #'tree-sitter-mode)
- (add-hook 'rust-mode-hook #'tree-sitter-hl-mode)
- (add-hook 'rust-mode-hook 'MOD:--rust-mode-defaults)
-
- (setq rustic-analyzer-command '("~/.bin/rusta"))
- (setq rustic-lsp-client 'eglot)
-
- (add-hook 'rustic-mode-hook 'MOD:--rustic-mode-defaults)
-
- (add-hook 'flycheck-mode-hook 'flycheck-rust-setup))
+ (add-hook 'TeX-mode-hook 'MOD:--tex-mod-defaults))
 
 (provide 'MOD-sysdev)
 ;;; MOD-sysdev.el ends here

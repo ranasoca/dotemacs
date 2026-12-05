@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t; -*-
 ;;; MOD-font-fira-code.el --- For Fira Code.
 
 ;;; Commentary:
